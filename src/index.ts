@@ -93,6 +93,9 @@ const handleCallback = async (url: URL, env: Env) => {
 export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
 		const url = new URL(request.url);
+		if (url.pathname === '/check') {
+  return new Response(env.GITHUB_OAUTH_ID ? 'ID TERBACA' : 'ID TIDAK TERBACA');
+}
     console.log(`url.pathname is ${url.pathname}`);
 		if (url.pathname === '/auth') {
 			return handleAuth(url, env);
