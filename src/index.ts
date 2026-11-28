@@ -94,6 +94,17 @@ export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
 		const url = new URL(request.url);
 		if (url.pathname === '/check') {
+    const oauth2 = createOAuth(env);
+
+    return Response.json({
+        envId: env.GITHUB_OAUTH_ID,
+        testUrl: oauth2.authorizeURL({
+            redirect_uri: `https://${url.hostname}/callback?provider=github`,
+            scope: 'public_repo,user',
+            state: 'test'
+        })
+    });
+}
   return new Response(env.GITHUB_OAUTH_ID ? 'ID TERBACA' : 'ID TIDAK TERBACA');
 }
     console.log(`url.pathname is ${url.pathname}`);
