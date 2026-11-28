@@ -15,7 +15,22 @@ export class OAuthClient {
 		this.clientConfig = config;
 	}
 
-	authorizeURL(options: { redirect_uri: string; scope: string; state: string }) {
+	
+authorizeURL(options: { redirect_uri: string; scope: string; state: string }) {
+    const { clientConfig } = this;
+    const { tokenHost, authorizePath } = clientConfig.target;
+
+    const params = new URLSearchParams({
+        response_type: 'code',
+        client_id: clientConfig.id,
+        redirect_uri: options.redirect_uri,
+        scope: options.scope,
+        state: options.state,
+    });
+
+    return `${tokenHost}${authorizePath}?${params.toString()}`;
+}
+
 		const { clientConfig } = this;
 		const { tokenHost, authorizePath } = clientConfig.target;
 		const { redirect_uri, scope, state } = options;
